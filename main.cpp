@@ -63,14 +63,14 @@ void printMsg(const vector<string>& lines, BoxStyle style = BoxStyle::Info)
 			break;
 	}
 
-	cout << color << "\n";
+	cout << color;
 
-	//First line gets the prefix (e.g "[i] "), remaining lines are indented with spaces to align
+	//First line gets the prefix, remaining lines are indented with spaces to align
 	for (size_t i = 0; i < lines.size(); ++i)
 		cout << (i == 0 ? prefix : string(prefix.size(), ' ')) << lines[i] << "\n";
 
 	//After printing, the console text is reset to the default color
-	cout << Color::Reset << "\n";
+	cout << Color::Reset;
 }
 
 
@@ -97,29 +97,29 @@ void executeOperation(short const opc, ProfessionalPlayer& player)
 			size_t goals;
 
 			if (!player.matchPending()) {
-				printMsg({ "You need to add a match first before you can add goals." }, BoxStyle::Warning);
+				printMsg({ "You need to add a match first before you can add goals.\n" }, BoxStyle::Warning);
 				break;
 			}
 
 			while (true)
 			{
-				printMsg({ "You have to select a number between 1 and 13." });
+				printMsg({ "You have to select a number between 1 and 13.\n" });
 				cout << "Number of goals: ";
 
 				try
 				{
 					cin >> goals;
 					player.addGoals(goals);
-					printMsg({ goals > 1 ? "You scored " + to_string(goals) + " goals." : "You scored 1 goal." }, BoxStyle::Success);
+					printMsg({ goals > 1 ? "You scored " + to_string(goals) + " goals.\n" : "You scored 1 goal.\n" }, BoxStyle::Success);
 					break;
 				}
 				catch (const ios_base::failure& e) {
-					printMsg({ "Error: Invalid input. Please try again." }, BoxStyle::Error);
+					printMsg({ "Error: Invalid input. Please try again.\n" }, BoxStyle::Error);
 					cin.clear();
 					cin.ignore(numeric_limits<streamsize>::max(), '\n');
 				}
 				catch (const exception& e) {
-					printMsg({ string("Error: ") + e.what() }, BoxStyle::Error);
+					printMsg({ string("Error: ") + e.what() + "\n" }, BoxStyle::Error);
 				}
 			}
 
@@ -131,30 +131,30 @@ void executeOperation(short const opc, ProfessionalPlayer& player)
 				player.addMatch();
 			}
 			catch (const logic_error& e) {
-				printMsg({ string("Error: ") + e.what() }, BoxStyle::Error);
+				printMsg({ string("Error: ") + e.what() + "\n" }, BoxStyle::Error);
 				break;
 			}
 
-			printMsg({ "You played one more match." });
+			printMsg({ "You played one more match.\n" });
 
 			break; 
 			
 		case 3: 
-			printMsg({ "Goals: " + to_string(player.goals()) });
+			printMsg({ "Goals: " + to_string(player.goals()) + "\n" });
 			break;
 		
 		case 4:
-			printMsg({ "Matches: " + to_string(player.matches()) });
+			printMsg({ "Matches: " + to_string(player.matches()) + "\n" });
 			break; 
 		
 		case 5: 
-			printMsg({ "Goals/Game average: " + toStr(player.goalsAverage()) });
+			printMsg({ "Goals/Game average: " + toStr(player.goalsAverage()) + "\n" });
 			break; 
 		
 		case 6: 
 			printMsg({
 				"Expected monthly salary: " + toStr(player.wage()) + ".",
-				"A new season has begun." }, BoxStyle::Success
+				"A new season has begun.\n" }, BoxStyle::Success
 			);
 
 			break;
@@ -164,7 +164,7 @@ void executeOperation(short const opc, ProfessionalPlayer& player)
 			break; 
 		
 		default: 
-			printMsg({ "You have to select a number between 1-7." }, BoxStyle::Warning);
+			printMsg({ "You have to select a number between 1-7.\n" }, BoxStyle::Warning);
 			break; 
 	} 
 }
@@ -188,7 +188,7 @@ int main()
 		}
 		catch (const ios_base::failure &e)
 		{
-			printMsg({ "Error: Invalid input. Please enter a number." }, BoxStyle::Error);
+			printMsg({ "Error: Invalid input. Please enter a number.\n" }, BoxStyle::Error);
 
 			//Clear the error and discard bad input
 			cin.clear();
